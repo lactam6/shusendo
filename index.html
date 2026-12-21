@@ -408,6 +408,28 @@ function answer(v) {
   go("quizResult");
 }
 
+
+function saveResultImage() {
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  const x = c.getContext("2d");
+  x.fillStyle = "#faf8f4"; x.fillRect(0,0,1080,1350);
+  x.fillStyle = "#8f1d14"; x.fillRect(0,0,1080,150);
+  x.fillStyle = "#fff"; x.font = "600 64px 'Hiragino Mincho ProN','Yu Mincho',serif"; x.textAlign = "center";
+  x.fillText("御神籤堂", 540, 100);
+  x.strokeStyle = "#d8cfc0"; x.lineWidth = 3; x.strokeRect(60,210,960,1020);
+  x.fillStyle = "#111";
+  const lines = shareText.replace("【御神籤堂】","").split("。").filter(s=>s.trim());
+  let y = 420;
+  lines.forEach((s,i)=>{
+    x.font = i===0 ? "600 72px 'Hiragino Mincho ProN','Yu Mincho',serif" : "44px 'Hiragino Mincho ProN','Yu Mincho',serif";
+    const max = i===0 ? 12 : 18; let line = "";
+    for (const ch of s.trim()+"。") { line += ch; if (line.length>=max) { x.fillText(line,540,y); y+= i===0?100:72; line=""; } }
+    if (line) { x.fillText(line,540,y); y+= i===0?110:84; }
+  });
+  x.fillStyle = "#6f675c"; x.font = "36px sans-serif";
+  x.fillText("lactam6.github.io/omikujido", 540, 1290);
+  const a = document.createElement("a"); a.download = "omikujido.png"; a.href = c.toDataURL("image/png"); a.click();
+}
 const SITE_URL = "https://lactam6.github.io/omikujido/";
 function share() {
   const text = shareText + "\n#御神籤堂\n" + SITE_URL;
@@ -427,8 +449,10 @@ function share() {
   menu.innerHTML = '<div style="background:#fffdf7;width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:20px;box-sizing:border-box">' +
     '<div style="font-weight:bold;margin-bottom:12px;color:#333">結果をシェア</div>' +
     items.map(([label,url]) => `<a href="${url}" target="_blank" rel="noopener" style="display:block;padding:14px;margin:8px 0;border:1px solid #d8cfc0;border-radius:10px;color:#333;text-decoration:none;text-align:center">${label}</a>`).join("") +
+    '<button id="shareImg" style="display:block;width:100%;padding:14px;margin:8px 0;border:1px solid #d8cfc0;border-radius:10px;background:#8f1d14;color:#fff">結果画像を保存</button>' +
     '<button id="shareCopy" style="display:block;width:100%;padding:14px;margin:8px 0;border:1px solid #d8cfc0;border-radius:10px;background:#fff;color:#333">リンクをコピー</button>' +
     '<button onclick="document.getElementById(\'shareMenu\').remove()" style="display:block;width:100%;padding:12px;border:none;background:none;color:#888">閉じる</button></div>';
+  document.getElementById("shareImg").onclick = saveResultImage;
   document.getElementById("shareCopy").onclick = async () => {
     try { await navigator.clipboard.writeText(text); } catch(e) {}
     document.getElementById("shareCopy").textContent = "コピーしました";
