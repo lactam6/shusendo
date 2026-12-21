@@ -401,12 +401,31 @@ function answer(v) {
   go("quizResult");
 }
 
-async function share() {
-  if (LIFF_ID && typeof liff !== "undefined" && liff.isApiAvailable && liff.isApiAvailable("shareTargetPicker")) {
-    try { await liff.shareTargetPicker([{ type: "text", text: shareText }]); return; } catch (e) {}
+const SITE_URL = "https://lactam6.github.io/omikujido/";
+function share() {
+  const text = shareText + "\n" + SITE_URL;
+  const enc = encodeURIComponent(text);
+  const items = [
+    ["Xに投稿", "https://twitter.com/intent/tweet?text=" + enc],
+    ["LINEで送る", "https://line.me/R/share?text=" + enc],
+    ["Threadsに投稿", "https://www.threads.net/intent/post?text=" + enc],
+  ];
+  let menu = document.getElementById("shareMenu");
+  if (!menu) {
+    menu = document.createElement("div"); menu.id = "shareMenu";
+    menu.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:99";
+    menu.onclick = e => { if (e.target === menu) menu.remove(); };
+    document.body.appendChild(menu);
   }
-  if (navigator.share) navigator.share({ text: shareText }).catch(() => {});
-  else alert(shareText);
+  menu.innerHTML = '<div style="background:#fffdf7;width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:20px;box-sizing:border-box">' +
+    '<div style="font-weight:bold;margin-bottom:12px;color:#333">結果をシェア</div>' +
+    items.map(([label,url]) => `<a href="${url}" target="_blank" rel="noopener" style="display:block;padding:14px;margin:8px 0;border:1px solid #d8cfc0;border-radius:10px;color:#333;text-decoration:none;text-align:center">${label}</a>`).join("") +
+    '<button id="shareCopy" style="display:block;width:100%;padding:14px;margin:8px 0;border:1px solid #d8cfc0;border-radius:10px;background:#fff;color:#333">リンクをコピー</button>' +
+    '<button onclick="document.getElementById(\'shareMenu\').remove()" style="display:block;width:100%;padding:12px;border:none;background:none;color:#888">閉じる</button></div>';
+  document.getElementById("shareCopy").onclick = async () => {
+    try { await navigator.clipboard.writeText(text); } catch(e) {}
+    document.getElementById("shareCopy").textContent = "コピーしました";
+  };
 }
 </script>
 </body>
