@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>御神籤堂</title>
+<meta name="description" content="今日の運勢、タロット、32タイプ性格診断。言い切る占い、御神籤堂。">
+<meta property="og:title" content="御神籤堂">
+<meta property="og:description" content="今日の運勢、タロット、32タイプ性格診断。言い切る占い、御神籤堂。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lactam6.github.io/omikujido/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#8f1d14">
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
   :root{--ink:#111;--paper:#faf8f4;--red:#8f1d14;--muted:#6f675c;--line:#e3ddd2;--ease:cubic-bezier(.23,1,.32,1)}
@@ -403,7 +410,7 @@ function answer(v) {
 
 const SITE_URL = "https://lactam6.github.io/omikujido/";
 function share() {
-  const text = shareText + "\n" + SITE_URL;
+  const text = shareText + "\n#御神籤堂\n" + SITE_URL;
   const enc = encodeURIComponent(text);
   const items = [
     ["Xに投稿", "https://twitter.com/intent/tweet?text=" + enc],
