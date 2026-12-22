@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>御神籤堂</title>
-<meta name="description" content="今日の運勢、タロット、32タイプ性格診断。言い切る占い、御神籤堂。">
-<meta property="og:title" content="御神籤堂">
-<meta property="og:description" content="今日の運勢、タロット、32タイプ性格診断。言い切る占い、御神籤堂。">
+<title>朱籤堂</title>
+<meta name="description" content="今日の運勢、タロット、32タイプ性格診断。言い切る占い、朱籤堂。">
+<meta property="og:title" content="朱籤堂">
+<meta property="og:description" content="今日の運勢、タロット、32タイプ性格診断。言い切る占い、朱籤堂。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lactam6.github.io/omikujido/">
 <meta name="twitter:card" content="summary">
@@ -96,7 +96,7 @@
   <div class="brand">
     <p class="date" id="dateLine"></p>
     <div class="home-head" style="margin:36px 0 0">
-      <p class="big">御神籤堂</p>
+      <p class="big">朱籤堂</p>
       <span class="seal">占い・診断</span>
     </div>
   </div>
@@ -110,7 +110,7 @@
 
 
 <div class="screen" id="draw">
-  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">御神籤堂</span></div>
+  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">朱籤堂</span></div>
   <div class="omikuji-wrap">
     <div class="stick" id="stick"><span id="stickText"></span></div>
     <div class="box" id="box" onclick="drawOmikuji()"></div>
@@ -119,7 +119,7 @@
 </div>
 
 <div class="screen" id="daily">
-  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">御神籤堂</span></div>
+  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">朱籤堂</span></div>
   <p class="label">今日の運勢</p>
   <p class="verdict" id="dailyTitle"></p>
   <p class="body" id="dailyMsg"></p>
@@ -132,7 +132,7 @@
 
 
 <div class="screen" id="theme">
-  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">御神籤堂</span></div>
+  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">朱籤堂</span></div>
   <p class="label">タロット</p>
   <p class="question">何を占いますか</p>
   <div class="opts">
@@ -144,7 +144,7 @@
 </div>
 
 <div class="screen" id="tarot">
-  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">御神籤堂</span></div>
+  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">朱籤堂</span></div>
   <p class="label" id="tarotLabel">タロット</p>
   <div class="tarot-row">
     <div class="tarot" onclick="pickTarot(this)"></div>
@@ -162,14 +162,14 @@
 </div>
 
 <div class="screen" id="quiz">
-  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">御神籤堂</span></div>
+  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">朱籤堂</span></div>
   <p class="qnum" id="qNum"></p>
   <p class="question" id="qText"></p>
   <div class="opts" id="qOpts"></div>
 </div>
 
 <div class="screen" id="quizResult">
-  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">御神籤堂</span></div>
+  <div class="topbar"><button class="back" onclick="go('home')">← 戻る</button><span class="brandmark">朱籤堂</span></div>
   <p class="label">性格診断</p>
   <img id="typeImg" alt="" style="width:220px;max-width:70vw;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.22);margin-bottom:24px">
   <p class="verdict" id="typeName" style="font-size:40px"></p>
@@ -258,7 +258,7 @@ function showDaily() {
   document.getElementById("dailyMeta").innerHTML =
     row("恋愛") + row("仕事") + row("お金") +
     `<div><span>ラッキーアイテム</span><span>${item}</span></div>`;
-  shareText = `【御神籤堂】今日の運勢は「${title}」。${msg}`;
+  shareText = `【朱籤堂】今日の運勢は「${title}」。${msg}`;
   go("daily");
 }
 
@@ -296,7 +296,7 @@ function showTarotResult(ci,name,msg){
   document.getElementById("tarotName").textContent=name;
   document.getElementById("tarotMsg").textContent=msg;
   document.getElementById("tarotOut").style.display="block";
-  shareText = `【御神籤堂】${theme}のタロットは「${name}」。${msg}`;
+  shareText = `【朱籤堂】${theme}のタロットは「${name}」。${msg}`;
 }
 const THEME_MSG={
   "恋愛":["相手はあなたを意識しています。待つな、今日連絡してください。","その恋は実ります。ただし、あなたから動いた場合だけです。","今の相手は運命ではありません。手放した先に本命がいます。","告白は成功します。タイミングは今週です。"],
@@ -323,7 +323,7 @@ function pickTarot(el) {
     document.getElementById("tarotMsg").textContent = msg;
     document.getElementById("tarotOut").style.display = "block";
   }, 350);
-  shareText = `【御神籤堂】${theme}のタロットは「${name}」。${msg}`;
+  shareText = `【朱籤堂】${theme}のタロットは「${name}」。${msg}`;
 }
 
 function tarotKey(){ return "tarot-"+theme+"-"+now.toDateString(); }
@@ -404,7 +404,7 @@ function answer(v) {
   document.getElementById("typeName").textContent = TYPE_NAMES[code];
   document.getElementById("typeMsg").textContent = TYPE_DESC[code];
   document.getElementById("axisBars").innerHTML = "";
-  shareText = `【御神籤堂】性格診断は「${document.getElementById("typeName").textContent}」。${document.getElementById("typeMsg").textContent}`;
+  shareText = `【朱籤堂】性格診断は「${document.getElementById("typeName").textContent}」。${document.getElementById("typeMsg").textContent}`;
   go("quizResult");
 }
 
@@ -415,10 +415,10 @@ function saveResultImage() {
   x.fillStyle = "#faf8f4"; x.fillRect(0,0,1080,1350);
   x.fillStyle = "#8f1d14"; x.fillRect(0,0,1080,150);
   x.fillStyle = "#fff"; x.font = "600 64px 'Hiragino Mincho ProN','Yu Mincho',serif"; x.textAlign = "center";
-  x.fillText("御神籤堂", 540, 100);
+  x.fillText("朱籤堂", 540, 100);
   x.strokeStyle = "#d8cfc0"; x.lineWidth = 3; x.strokeRect(60,210,960,1020);
   x.fillStyle = "#111";
-  const lines = shareText.replace("【御神籤堂】","").split("。").filter(s=>s.trim());
+  const lines = shareText.replace("【朱籤堂】","").split("。").filter(s=>s.trim());
   let y = 420;
   lines.forEach((s,i)=>{
     x.font = i===0 ? "600 72px 'Hiragino Mincho ProN','Yu Mincho',serif" : "44px 'Hiragino Mincho ProN','Yu Mincho',serif";
@@ -432,7 +432,7 @@ function saveResultImage() {
 }
 const SITE_URL = "https://lactam6.github.io/omikujido/";
 function share() {
-  const text = shareText + "\n#御神籤堂\n" + SITE_URL;
+  const text = shareText + "\n#朱籤堂\n" + SITE_URL;
   const enc = encodeURIComponent(text);
   const items = [
     ["Xに投稿", "https://twitter.com/intent/tweet?text=" + enc],
